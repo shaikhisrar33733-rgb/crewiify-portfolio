@@ -19,6 +19,7 @@ const NAV_CONFIG = {
   items: [
     { label: 'Home', url: '/', id: 'home', enabled: true },
     { label: 'Services', url: '/services', id: 'services', enabled: true },
+    { label: 'SEO Services', url: '/seo-services', id: 'seo-services', enabled: true },
     { label: 'Case Studies', url: '/case-studies', id: 'case-studies', enabled: true },
     { label: 'Free Resources', url: '/free-resources', id: 'free-resources', enabled: true },
     { label: 'Contact', url: '/contact', id: 'contact', enabled: true },

@@ -381,7 +381,7 @@
 }
 
 /* ==========================================================================
-   Navigation Controls (Centered Above Carousel Cards)
+   Navigation Controls (Centered Below Carousel Cards)
    Matches the SEO Results / services dark glass aesthetic with purple glow
    ========================================================================== */
 
@@ -390,8 +390,8 @@
   align-items: center;
   justify-content: center;
   gap: 16px;
-  margin-top: 0;
-  margin-bottom: clamp(24px, 2.8vw, 32px);
+  margin-top: 24px;
+  margin-bottom: 0;
 }
 
 .blog-nav-btn {
