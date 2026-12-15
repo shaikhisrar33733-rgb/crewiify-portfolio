@@ -64,7 +64,7 @@
     RewriteRule ^partner-rates$ partner-rates.html [L,QSA]
     RewriteRule ^paid-traffic$ paid-traffic.html [L,QSA]
     RewriteRule ^seo$ seo.html [L,QSA]
-    RewriteRule ^seo-services$ seo-services.html [L,QSA]
+    RewriteRule ^seo-services$ seo.html [L,QSA]
 </IfModule>
 
 DirectoryIndex index.html
