@@ -88,22 +88,44 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!navMenu) return;
 
     const isGitHubPages = window.location.hostname.endsWith('github.io');
+    const isLocalStatic = window.location.hostname === '127.0.0.1' ||
+      window.location.hostname === 'localhost' ||
+      window.location.protocol === 'file:';
     const pathParts = window.location.pathname.split('/').filter(Boolean);
     const repoSegment = isGitHubPages && pathParts.length > 0 ? `/${pathParts[0]}` : '';
+    const isSubdirPage = !isGitHubPages && (
+      window.location.pathname.includes('/blog/') ||
+      window.location.pathname.includes('/case-studies/')
+    );
+    const localPrefix = isSubdirPage ? '../' : '';
 
     const resolveUrl = (url) => {
-      if (!isGitHubPages) return url;
-      if (url === '/') return `${repoSegment}/index.html`;
-      if (url.startsWith('/')) {
-        const clean = url.replace(/^\//, '').replace(/\/$/, '');
-        return `${repoSegment}/${clean}.html`;
+      if (isGitHubPages) {
+        if (url === '/') return `${repoSegment}/index.html`;
+        if (url.startsWith('/')) {
+          const clean = url.replace(/^\//, '').replace(/\/$/, '');
+          return `${repoSegment}/${clean}.html`;
+        }
+        return url;
+      }
+      if (isLocalStatic) {
+        if (url === '/') return `${localPrefix}index.html`;
+        if (url.startsWith('/')) {
+          const clean = url.replace(/^\//, '').replace(/\/$/, '');
+          return `${localPrefix}${clean}.html`;
+        }
+        return url;
       }
       return url;
     };
 
     const brandLink = document.querySelector('.navbar__brand');
-    if (brandLink && isGitHubPages) {
-      brandLink.setAttribute('href', `${repoSegment}/index.html`);
+    if (brandLink) {
+      if (isGitHubPages) {
+        brandLink.setAttribute('href', `${repoSegment}/index.html`);
+      } else if (isLocalStatic) {
+        brandLink.setAttribute('href', `${localPrefix}index.html`);
+      }
     }
 
     const itemsHTML = NAV_CONFIG.items
