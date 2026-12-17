@@ -18,8 +18,15 @@ const NAV_CONFIG = {
   },
   items: [
     { label: 'Home', url: '/', id: 'home', enabled: true },
-    { label: 'Services', url: '/services', id: 'services', enabled: true },
-    { label: 'SEO Services', url: '/seo-services', id: 'seo-services', enabled: true },
+    {
+      label: 'Services',
+      id: 'services',
+      enabled: true,
+      dropdown: [
+        { label: 'All Services', url: '/services', id: 'services', enabled: true },
+        { label: 'SEO Services', url: '/seo-services', id: 'seo-services', enabled: true }
+      ]
+    },
     { label: 'Case Studies', url: '/case-studies', id: 'case-studies', enabled: true },
     { label: 'Free Resources', url: '/free-resources', id: 'free-resources', enabled: true },
     { label: 'Contact', url: '/contact', id: 'contact', enabled: true },
@@ -219,14 +226,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!trigger) return;
 
-    // Mobile/Tablet click behavior: expand accordion
+    // Desktop & Mobile/Tablet click behavior
     trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       if (isMobileOrTablet()) {
-        e.preventDefault();
-        e.stopPropagation();
         item.classList.toggle('is-mobile-expanded');
         const isExpanded = item.classList.contains('is-mobile-expanded');
         trigger.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+      } else {
+        dropdownItems.forEach(other => {
+          if (other !== item) {
+            other.classList.remove('is-open');
+            other.querySelector('.navbar__link--dropdown-trigger')?.setAttribute('aria-expanded', 'false');
+          }
+        });
+        item.classList.toggle('is-open');
+        const isOpen = item.classList.contains('is-open');
+        trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       }
     });
 
