@@ -479,3 +479,46 @@
     font-size: 0.84rem;
   }
 }
+
+/* ==========================================================================
+   Responsive Blog Grid & Homepage "SEE MORE" Action
+   ========================================================================== */
+
+.blog__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  width: 100%;
+}
+
+.blog__grid .blog__card {
+  flex: initial;
+  width: 100%;
+}
+
+.blog__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.blog__see-more-btn {
+  min-width: 180px;
+}
+
+.blog-page {
+  padding-top: clamp(110px, 12vw, 150px);
+}
+
+@media (max-width: 1024px) {
+  .blog__grid {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .blog__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

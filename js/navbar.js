@@ -28,6 +28,7 @@ const NAV_CONFIG = {
       ]
     },
     { label: 'Case Studies', url: '/case-studies', id: 'case-studies', enabled: true },
+    { label: 'Blog', url: '/blog.html', id: 'blog', enabled: true },
     { label: 'Free Resources', url: '/free-resources', id: 'free-resources', enabled: true },
     { label: 'Contact', url: '/contact', id: 'contact', enabled: true },
     { 
@@ -104,7 +105,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (url === '/') return `${repoSegment}/index.html`;
         if (url.startsWith('/')) {
           const clean = url.replace(/^\//, '').replace(/\/$/, '');
-          return `${repoSegment}/${clean}.html`;
+          const target = clean.endsWith('.html') ? clean : `${clean}.html`;
+          return `${repoSegment}/${target}`;
         }
         return url;
       }
@@ -112,7 +114,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (url === '/') return `${localPrefix}index.html`;
         if (url.startsWith('/')) {
           const clean = url.replace(/^\//, '').replace(/\/$/, '');
-          return `${localPrefix}${clean}.html`;
+          const target = clean.endsWith('.html') ? clean : `${clean}.html`;
+          return `${localPrefix}${target}`;
         }
         return url;
       }
