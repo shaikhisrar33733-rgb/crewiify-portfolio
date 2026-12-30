@@ -28,6 +28,7 @@ const NAV_CONFIG = {
       ]
     },
     { label: 'Case Studies', url: '/case-studies', id: 'case-studies', enabled: true },
+    { label: 'Pricing', url: '/pricing', id: 'pricing', enabled: true },
     { label: 'Blog', url: '/blog.html', id: 'blog', enabled: true },
     { label: 'Free Resources', url: '/free-resources', id: 'free-resources', enabled: true },
     { label: 'Contact', url: '/contact', id: 'contact', enabled: true },

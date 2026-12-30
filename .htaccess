@@ -44,12 +44,16 @@
     # /seo-services.html -> /seo-services
     RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /seo-services\.html[?\s] [NC]
     RewriteRule ^seo-services\.html$ /seo-services [R=301,L,NE,QSA]
+
+    # /pricing.html -> /pricing
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /pricing\.html[?\s] [NC]
+    RewriteRule ^pricing\.html$ /pricing [R=301,L,NE,QSA]
     
     # ----------------------------------------------------------------------
     # 2. TRAILING SLASH HANDLING FOR THE ROUTES
     # Redirects /route/ -> /route (without trailing slash)
     # ----------------------------------------------------------------------
-    RewriteRule ^(services|case-studies|work|portfolio|contact|free-resources|partner-rates|paid-traffic|seo|seo-services)/$ /$1 [R=301,L,NE,QSA]
+    RewriteRule ^(services|case-studies|work|portfolio|pricing|contact|free-resources|partner-rates|paid-traffic|seo|seo-services)/$ /$1 [R=301,L,NE,QSA]
 
     # ----------------------------------------------------------------------
     # 3. INTERNAL REWRITES (Clean URLs -> Physical .html files)
@@ -65,6 +69,7 @@
     RewriteRule ^paid-traffic$ paid-traffic.html [L,QSA]
     RewriteRule ^seo$ seo.html [L,QSA]
     RewriteRule ^seo-services$ seo-services.html [L,QSA]
+    RewriteRule ^pricing$ pricing.html [L,QSA]
 </IfModule>
 
 DirectoryIndex index.html
