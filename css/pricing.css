@@ -845,3 +845,100 @@
     gap: 6px;
   }
 }
+
+/* ==========================================================================
+   11. LIGHT SECTIONS (Replicated from Crewiify pricing.html .lt reference)
+   ========================================================================== */
+.pricing-section--light {
+  background: #f6f5fb;
+  color: #17151f;
+  color-scheme: light;
+}
+
+.pricing-section--light + .pricing-section--light {
+  padding-top: 0;
+}
+
+.pricing-section--light .pricing-badge {
+  background: #efeaff;
+  border-color: rgba(91, 63, 209, 0.25);
+  color: #5b3fd1;
+}
+
+.pricing-section--light .pricing-badge__dot {
+  background-color: #5b3fd1;
+  box-shadow: 0 0 6px rgba(91, 63, 209, 0.55);
+}
+
+.pricing-section--light .pricing-section__title {
+  color: #17151f;
+}
+
+.pricing-section--light .pricing-section__desc {
+  color: #4a4660;
+}
+
+.pricing-section--light .pricing-rate-card,
+.pricing-section--light .pricing-project-group,
+.pricing-section--light .pricing-term,
+.pricing-section--light .pricing-faq__item {
+  background: #ffffff;
+  border-color: rgba(23, 21, 31, 0.08);
+  box-shadow: 0 1px 2px rgba(23, 21, 31, 0.04), 0 16px 40px -22px rgba(70, 45, 170, 0.25);
+}
+
+.pricing-section--light .pricing-rate-card:hover {
+  border-color: rgba(91, 63, 209, 0.28);
+}
+
+.pricing-section--light .pricing-rate-card::after {
+  background: radial-gradient(closest-side, rgba(124, 92, 240, 0.14), transparent);
+}
+
+.pricing-section--light .pricing-rate-card__label,
+.pricing-section--light .pricing-project-group__foot,
+.pricing-section--light .pricing-term svg,
+.pricing-section--light .pricing-faq__summary::after {
+  color: #5b3fd1;
+}
+
+.pricing-section--light .pricing-rate-card__value,
+.pricing-section--light .pricing-project-group__title,
+.pricing-section--light .pricing-row__name,
+.pricing-section--light .pricing-row__price,
+.pricing-section--light .pricing-term__title,
+.pricing-section--light .pricing-faq__summary {
+  color: #17151f;
+}
+
+.pricing-section--light .pricing-rate-card__value small,
+.pricing-section--light .pricing-rate-card__desc,
+.pricing-section--light .pricing-term__desc,
+.pricing-section--light .pricing-faq__answer {
+  color: #4a4660;
+}
+
+.pricing-section--light .pricing-project-group__subtitle,
+.pricing-section--light .pricing-row__sub,
+.pricing-section--light .pricing-row__price span {
+  color: #6f6a84;
+}
+
+.pricing-section--light .pricing-row {
+  border-top-color: rgba(23, 21, 31, 0.1);
+}
+
+.pricing-section--light .pricing-chip {
+  background: #f1edff;
+  border-color: rgba(91, 63, 209, 0.18);
+  color: #3d2a99;
+}
+
+.pricing-section--light .pricing-faq__item[open] {
+  border-color: rgba(91, 63, 209, 0.35);
+}
+
+.pricing-section--light .pricing-faq__summary:focus-visible {
+  outline-color: #5b3fd1;
+}
+
